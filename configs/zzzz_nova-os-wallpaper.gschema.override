@@ -3,5 +3,7 @@ picture-uri='file:///usr/share/backgrounds/nova-os-wallpaper.png'
 picture-uri-dark='file:///usr/share/backgrounds/nova-os-wallpaper.png'
 picture-options='zoom'
 
-[org.gnome.desktop.screensaver]
+[org.gnome.desktop.background:Pantheon]
 picture-uri='file:///usr/share/backgrounds/nova-os-wallpaper.png'
+picture-uri-dark='file:///usr/share/backgrounds/nova-os-wallpaper.png'
+picture-options='zoom'

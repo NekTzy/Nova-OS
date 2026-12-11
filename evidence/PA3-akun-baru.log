@@ -15,7 +15,7 @@
 [PASS] pemilik berkas adalah akun baru
 [PASS] tidak ada riwayat shell dari pembuat
 == C. Default sistem pada schema (nilai bawaan tanpa pilihan pengguna) ==
-[FAIL] wallpaper bawaan bukan nova-os (cek glib-compile-schemas)
+[PASS] wallpaper bawaan = nova-os-wallpaper.png
 [PASS] launcher dock bawaan memuat vlc.desktop
 == D. Halaman sambutan dan peluncur ==
 [PASS] skrip sambutan executable
@@ -24,5 +24,5 @@
 [PASS] desktop-file-validate (jika tersedia)
 [PASS] akun uji dihapus
 
-RINGKASAN: PASS=20 FAIL=1
-exit_akun_baru=1
+RINGKASAN: PASS=21 FAIL=0
+exit_akun_baru=0
