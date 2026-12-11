@@ -12,3 +12,10 @@ release/*.iso
 *.qcow2
 build/cubic/
 release/*.iso
+*.iso
+*.iso.sha256
+*.tar.gz
+*.vdi
+*.qcow2
+build/cubic/
+release/*.iso
