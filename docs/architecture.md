@@ -1,4 +1,4 @@
-# Nova OS 0.1.1 — Spesifikasi Sistem
+# Nova OS 1.0.0 — Spesifikasi Sistem
 - **Base:** Ubuntu 24.04 LTS (amd64)
 - **Desktop & Display Manager:** Pantheon (`elementary-desktop`) & LightDM (`io.elementary.greeter`, locale `en_US.UTF-8`)
 - **Aplikasi Media Bawaan (APT):** VLC, Lollypop, gThumb, Audacity, HandBrake, FFmpeg, GStreamer libav, Spotify (`repository.spotify.com`)

@@ -1,4 +1,4 @@
-# Component Register - Nova OS 0.1.1 (PA3-01)
+# Component Register - Nova OS 1.0.0 (PA3-01)
 
 Dasar penyusunan: `scripts/configure.sh`, `scripts/install.sh`, `packages/custom.list`, `configs/`, `assets/`.
 Kolom **Jenis**: `TIM` = aset/konfigurasi buatan tim, `UBUNTU` = komponen bawaan/repo Ubuntu,
