@@ -9,7 +9,7 @@ TARGETS=(
   /etc/os-release /etc/trpl-custom-os-release /etc/nova-os/project.env
   /usr/share/nova-os/welcome.html /usr/share/nova-os/logo.svg
   /usr/share/backgrounds/nova-os-wallpaper.png /usr/share/pixmaps/nova-os-mark.svg
-  /usr/share/glib-2.0/schemas/zz_nova-os-wallpaper.gschema.override
+  /usr/share/glib-2.0/schemas/zzz_nova-os-wallpaper.gschema.override
   /usr/share/glib-2.0/schemas/zz_nova-os-dock.gschema.override
   /etc/xdg/mimeapps.list /etc/skel/.bashrc /etc/skel/.config/neofetch/config.conf
   /etc/lightdm/lightdm.conf.d/50-greeter.conf /etc/lightdm/lightdm.conf.d/50-nova-os-locale.conf
