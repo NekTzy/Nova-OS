@@ -1,3 +1,26 @@
+![Logo Nova OS](assets/nova-os/logo.png)
+
+# NOVA OS (Pantheon Edition)
+
+**Versi:** 1.0.0 (`nova-os-1.0.0-rc1`) | **Basis:** Ubuntu 24.04 LTS (Noble Numbat)
+
+Distribusi Linux kustom berbasis desktop Pantheon dengan greeter `io.elementary.greeter` dan tema boot Plymouth `nova-os`.
+
+---
+
+## Pratinjau Visual
+
+| Logo Nova OS | Wallpaper Desktop Pantheon |
+| :---: | :---: |
+| ![Logo Nova OS](assets/nova-os/logo.png)<br>`assets/nova-os/logo.png` | ![Wallpaper Nova OS](assets/nova-os/nova-os-wallpaper.png)<br>`assets/nova-os/nova-os-wallpaper.png` |
+
+### Tampilan Boot Splash (Plymouth)
+
+![Plymouth Boot Splash Nova OS](assets/plymouth/nova-os/plymouth_background_future.png)
+`assets/plymouth/nova-os/plymouth_background_future.png`
+
+---
+
 # Nova OS - Panduan reproduksi PA3 (Pantheon + io.elementary.greeter + Plymouth nova-os)
 
 Panduan ini dipakai penulis skrip dan **anggota peninjau** untuk menerapkan produk pada VM bersih.
@@ -20,17 +43,17 @@ Bukti: nama snapshot dan spesifikasi VM (catat di `evidence/PA3-vm.txt`).
 Pindahkan repo ke VM dengan `scp` atau git. Jangan memakai shared folder sebagai prasyarat yang tidak dicatat.
 
 ```bash
-cd ~/nova-os
+cd ~/nova-os-revisi
 mkdir -p evidence/arsip-prototipe
 mv evidence/PA3-configure-run*.log evidence/PA3-test-lampiran.log evidence/arsip-prototipe/ 2>/dev/null
 git init 2>/dev/null; git config user.name "Kelompok 3"; git config user.email "kelompok3@example.invalid"
 git add -A && git commit -m "PA3: source untuk penerapan VM bersih"
-git tag pa3-v1
+git tag v1.0.0-pa3
 { git rev-parse HEAD; git describe --tags; } | tee evidence/PA3-commit.txt
 cat /etc/os-release | tee evidence/PA3-os-sebelum.txt
 { lscpu | grep 'Model name'; free -h | sed -n 2p; df -h / | tail -1; } | tee evidence/PA3-vm.txt
 ```
-Harapan: hash commit tercetak dan tag `pa3-v1` ada. `/etc/os-release` masih milik Ubuntu (belum Nova OS).
+Harapan: hash commit tercetak dan tag `v1.0.0-pa3` ada. `/etc/os-release` masih milik Ubuntu (belum Nova OS).
 
 ## Langkah 2 - Periksa source tanpa mengubah sistem
 
@@ -109,7 +132,7 @@ berhasil hanya dari `lsinitramfs`.
 
 Jika layar login tidak muncul: pindah ke TTY (Ctrl+Alt+F3), lalu
 ```bash
-sudo cp ~/nova-os/configs/lightdm/recovery/50-greeter.conf /etc/lightdm/lightdm.conf.d/50-greeter.conf
+sudo cp ~/nova-os-revisi/configs/lightdm/recovery/50-greeter.conf /etc/lightdm/lightdm.conf.d/50-greeter.conf
 sudo systemctl restart lightdm
 ```
 Catat kejadian ini sebagai temuan dan jangan menandainya PASS.
@@ -117,7 +140,7 @@ Catat kejadian ini sebagai temuan dan jangan menandainya PASS.
 ## Langkah 7 - Uji akun baru dan tes penerimaan
 
 ```bash
-sudo bash tests/pa3-03-akun-baru.sh 2>&1 | tee evidence/PA3-03-akun-baru.log        # membuat lalu menghapus akun uji
+sudo bash tests/pa3-03-akun-baru.sh 2>&1 | tee evidence/PA3-akun-baru.log            # membuat lalu menghapus akun uji
 bash tests/custom-test.sh 2>&1 | tee evidence/PA3-custom-test.log                   # sebagai akun biasa
 sudo bash tools/lampiran/l1-uji-izin.sh 2>&1 | tee evidence/PA3-uji-izin.log
 ```
