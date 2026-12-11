@@ -16,7 +16,7 @@ Kolom **Status** diisi sesudah diverifikasi di VM (v = sudah, ? = belum, ! = ada
 | F05 | Ikon sistem | `assets/nova-os/logo.svg` | `/usr/share/pixmaps/nova-os-mark.svg` | 0644 root | TIM | sama dengan `BRANDING_LOGO_PATH` dan `LOGO=` di os-release | hapus berkas | ? |
 | F06 | Wallpaper bawaan elementary | symlink | `/usr/share/backgrounds/elementaryos-default` | symlink | TIM (menimpa path paket?) | `readlink -f`; `dpkg -S` path ini | kembalikan target semula | ! |
 | F07 | Konfigurasi proyek | `configs/project.env` | `/etc/nova-os/project.env` | 0644 root | TIM | `diff` dengan repo | hapus berkas | ? |
-| F08 | Default wallpaper | `configs/zz_nova-os-wallpaper.gschema.override` | `/usr/share/glib-2.0/schemas/` + `glib-compile-schemas` | 0644 root | TIM | `GSETTINGS_BACKEND=memory gsettings get org.gnome.desktop.background picture-uri` | hapus override, kompilasi ulang schema | ? |
+| F08 | Default wallpaper | `configs/zzzz_nova-os-wallpaper.gschema.override` | `/usr/share/glib-2.0/schemas/` + `glib-compile-schemas` | 0644 root | TIM | `GSETTINGS_BACKEND=memory gsettings get org.gnome.desktop.background picture-uri` | hapus override, kompilasi ulang schema | ? |
 | F09 | Default dock | `configs/zz_nova-os-dock.gschema.override` | `/usr/share/glib-2.0/schemas/` | 0644 root | TIM | `gsettings get io.elementary.dock launchers`; ID `.desktop` ada di `/usr/share/applications` | sama dengan F08 | ? |
 | F10 | MIME default sistem | `configs/mimeapps.list` | `/etc/xdg/mimeapps.list` | 0644 root | TIM | `xdg-mime query default video/mp4` pada akun baru | hapus berkas | ? |
 | F11 | Template akun | `configs/skel/.bashrc` | `/etc/skel/.bashrc` | 0644 root | TIM | akun baru menerima banner | kembalikan dari backup | ? |

@@ -39,7 +39,7 @@ PLY_FILES=(nova-os.plymouth nova-os.script logo.png logo_circle.png wordmark.png
            password_field.png password_field16.png)
 PREFLIGHT=(
   configs/os-release configs/project.env configs/mimeapps.list
-  configs/zz_nova-os-wallpaper.gschema.override configs/zz_nova-os-dock.gschema.override
+  configs/zzzz_nova-os-wallpaper.gschema.override configs/zz_nova-os-dock.gschema.override
   configs/skel/.bashrc configs/skel/.config/neofetch/config.conf
   configs/lightdm/50-greeter.conf
   configs/systemd/nova-os-health.service
@@ -89,8 +89,8 @@ fi
 
 # 5. MIME dan GSettings override (default sistem; pilihan pengguna tetap menang)
 install_file "${REPO_ROOT}/configs/mimeapps.list" /etc/xdg/mimeapps.list 0644 root root
-install_file "${REPO_ROOT}/configs/zz_nova-os-wallpaper.gschema.override" \
-  /usr/share/glib-2.0/schemas/zz_nova-os-wallpaper.gschema.override 0644 root root
+install_file "${REPO_ROOT}/configs/zzzz_nova-os-wallpaper.gschema.override" \
+  /usr/share/glib-2.0/schemas/zzzz_nova-os-wallpaper.gschema.override 0644 root root
 install_file "${REPO_ROOT}/configs/zz_nova-os-dock.gschema.override" \
   /usr/share/glib-2.0/schemas/zz_nova-os-dock.gschema.override 0644 root root
 run_cmd glib-compile-schemas /usr/share/glib-2.0/schemas/

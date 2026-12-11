@@ -1,1 +1,28 @@
-Akun ujibaru sudah ada; pilih nama lain.
+== A. Template /etc/skel bersih dari data pribadi ==
+[PASS] skel tidak memuat .ssh
+[PASS] skel tidak memuat .gnupg
+[PASS] skel tidak memuat .bash_history
+[PASS] skel tidak memuat .mozilla
+[PASS] skel tidak memuat .cache
+[PASS] skel tidak memuat .local/share/keyrings
+[PASS] skel tidak memuat Downloads
+[PASS] skel tidak memuat path /home/
+== B. Akun baru menerima default ==
+[PASS] akun ujibaru dibuat
+[PASS] akun baru menerima .bashrc dari skel
+[PASS] .bashrc memuat banner Nova OS
+[PASS] config neofetch tersalin
+[PASS] pemilik berkas adalah akun baru
+[PASS] tidak ada riwayat shell dari pembuat
+== C. Default sistem pada schema (nilai bawaan tanpa pilihan pengguna) ==
+[FAIL] wallpaper bawaan bukan nova-os (cek glib-compile-schemas)
+[PASS] launcher dock bawaan memuat vlc.desktop
+== D. Halaman sambutan dan peluncur ==
+[PASS] skrip sambutan executable
+[PASS] autostart sambutan terpasang (OnlyShowIn=Pantheon)
+[PASS] peluncur menu terpasang
+[PASS] desktop-file-validate (jika tersedia)
+[PASS] akun uji dihapus
+
+RINGKASAN: PASS=20 FAIL=1
+exit_akun_baru=1
