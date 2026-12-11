@@ -1,0 +1,13 @@
+PRETTY_NAME="Nova OS 0.1.1"
+NAME="NOVA OS"
+VERSION_ID="0.1.1"
+VERSION="0.1.1"
+VERSION_CODENAME=noble
+ID=nova-os
+ID_LIKE="ubuntu debian"
+HOME_URL="https://nova-os.local/"
+SUPPORT_URL="https://nova-os.local/"
+BUG_REPORT_URL="https://nova-os.local/"
+PRIVACY_POLICY_URL="https://nova-os.local/"
+UBUNTU_CODENAME=noble
+LOGO=nova-os-mark

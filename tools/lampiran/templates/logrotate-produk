@@ -1,0 +1,13 @@
+# Dipasang oleh tools/lampiran/l2-log.sh sebagai /etc/logrotate.d/@OS_ID@
+# Rotasi log file milik produk. Service yang hanya menulis ke journal tidak memerlukan ini.
+/var/log/@OS_ID@/*.log {
+    su @SVC_USER@ adm
+    weekly
+    maxsize 5M
+    rotate 4
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 @SVC_USER@ adm
+}

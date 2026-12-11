@@ -1,0 +1,9 @@
+● nova-os-health.service - Nova OS System Health Check
+     Loaded: loaded (/etc/systemd/system/nova-os-health.service; enabled; preset: enabled)
+     Active: active (exited) since Fri 2026-12-11 16:47:24 WIB; 1min 57s ago
+   Main PID: 8290 (code=exited, status=0/SUCCESS)
+        CPU: 40ms
+
+Dec 11 16:47:24 nova-os-dev systemd[1]: Starting nova-os-health.service - Nova OS System Health Check...
+Dec 11 16:47:24 nova-os-dev nova-os-health[8290]: OK
+Dec 11 16:47:24 nova-os-dev systemd[1]: Finished nova-os-health.service - Nova OS System Health Check.

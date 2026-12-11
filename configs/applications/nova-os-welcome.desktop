@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Selamat Datang di Nova OS
+Comment=Buka halaman sambutan dan panduan Nova OS
+Exec=/usr/local/lib/nova-os/nova-os-welcome --force
+Icon=nova-os-mark
+Terminal=false
+Categories=System;

@@ -1,0 +1,37 @@
+# Bukti L1 — akun
+waktu=2026-12-11T16:47:38+07:00
+host=nova-os-dev
+build_id=nova-os-0.1.1-dev1
+kernel=7.0.0-44-generic
+user=kelompok3
+identitas_runtime=PRETTY_NAME="Nova OS 0.1.1" NAME="NOVA OS" VERSION_ID="0.1.1" VERSION="0.1.1" VERSION_CODENAME=noble ID=nova-os ID_LIKE="ubuntu debian" HOME_URL="https://nova-os.local/" SUPPORT_URL="https://nova-os.local/" BUG_REPORT_URL="https://nova-os.local/" PRIVACY_POLICY_URL="https://nova-os.local/" UBUNTU_CODENAME=noble LOGO=nova-os-mark 
+
+[INFO] Group bersama: nova-os-tim; akun service: nova-os-svc; pengguna utama: kelompok3
+[INFO] group nova-os-tim sudah ada
+[INFO] akun nova-os-svc sudah ada
+[INFO] kelompok3 sudah anggota nova-os-tim
+[RUN] chown root:root /etc/nova-os
+[RUN] chmod 0755 /etc/nova-os
+[RUN] chown root:nova-os-tim /var/lib/nova-os
+[RUN] chmod 2770 /var/lib/nova-os
+[RUN] chown nova-os-svc:adm /var/log/nova-os
+[RUN] chmod 0750 /var/log/nova-os
+[PASS] REQ-PERM-01 /etc/nova-os = root:root 0755
+[PASS] REQ-PERM-01 /var/lib/nova-os = root:nova-os-tim 2770
+[PASS] REQ-PERM-01 /var/log/nova-os = nova-os-svc:adm 0750
+
+$ namei -l /var/lib/nova-os
+f: /var/lib/nova-os
+drwxr-xr-x root root        /
+drwxr-xr-x root root        var
+drwxr-xr-x root root        lib
+drwxrws--- root nova-os-tim nova-os
+
+$ getent passwd nova-os-svc
+nova-os-svc:x:997:983:NOVA OS service account:/nonexistent:/usr/sbin/nologin
+
+$ id kelompok3
+uid=1000(kelompok3) gid=1000(kelompok3) groups=1000(kelompok3),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),127(vboxsf),983(nova-os-tim)
+
+RINGKASAN: PASS=3 FAIL=0 BLOCKED=0
+Bukti tersimpan: /home/kelompok3/nova-os-revisi/evidence/lampiran/L1/20261211-164738-akun.txt

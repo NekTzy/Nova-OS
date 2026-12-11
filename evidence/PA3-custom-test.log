@@ -1,0 +1,7 @@
+[PASS] REQ-APP-01 pengujian fitur lokal lulus (user: kelompok3)
+[PASS] REQ-APP-02 pemeriksaan identitas menolak ID yang salah (assertion tidak otomatis lulus)
+[PASS] REQ-SVC-01 nova-os-health.service enabled
+[PASS] REQ-SVC-01 hasil service = success
+[PASS] REQ-SEC-01 service berjalan sebagai akun non-root nova-os-svc
+
+RINGKASAN: PASS=5 FAIL=0

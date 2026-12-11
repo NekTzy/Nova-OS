@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Halaman sambutan Nova OS. Berjalan sebagai pengguna biasa: tanpa sudo, tanpa menulis ke /etc.
+#   (tanpa argumen) : tampil sekali per akun (autostart), ditandai di ~/.config/nova-os/
+#   --force         : selalu tampil (dipakai peluncur menu aplikasi)
+set -u
+
+STATE_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/nova-os"
+MARK="${STATE_DIR}/welcome-shown"
+PAGE="/usr/share/nova-os/welcome.html"
+
+if [[ "${1:-}" != "--force" && -e "${MARK}" ]]; then
+  exit 0
+fi
+
+if [[ ! -r "${PAGE}" ]]; then
+  echo "nova-os-welcome: ${PAGE} tidak terbaca" >&2
+  exit 1
+fi
+
+mkdir -p "${STATE_DIR}" && : > "${MARK}"
+exec xdg-open "${PAGE}"

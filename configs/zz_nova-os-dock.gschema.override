@@ -1,0 +1,2 @@
+[io.elementary.dock]
+launchers=['io.elementary.files.desktop', 'vlc.desktop', 'org.gnome.Lollypop.desktop', 'spotify.desktop', 'org.gnome.gThumb.desktop', 'audacity.desktop', 'fr.handbrake.ghb.desktop', 'io.elementary.terminal.desktop']

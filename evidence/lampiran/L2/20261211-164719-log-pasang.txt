@@ -1,0 +1,84 @@
+# Bukti L2 — log-pasang
+waktu=2026-12-11T16:47:19+07:00
+host=nova-os-dev
+build_id=nova-os-0.1.1-dev1
+kernel=7.0.0-44-generic
+user=kelompok3
+identitas_runtime=PRETTY_NAME="Nova OS 0.1.1" NAME="NOVA OS" VERSION_ID="0.1.1" VERSION="0.1.1" VERSION_CODENAME=noble ID=nova-os ID_LIKE="ubuntu debian" HOME_URL="https://nova-os.local/" SUPPORT_URL="https://nova-os.local/" BUG_REPORT_URL="https://nova-os.local/" PRIVACY_POLICY_URL="https://nova-os.local/" UBUNTU_CODENAME=noble LOGO=nova-os-mark 
+
+[RUN] terpasang /etc/systemd/journald.conf.d/50-nova-os.conf (mode 0644)
+[RUN] terpasang /etc/logrotate.d/nova-os (mode 0644)
+[RUN] systemctl restart systemd-journald
+
+$ systemd-analyze cat-config systemd/journald.conf
+# /etc/systemd/journald.conf
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it under the
+#  terms of the GNU Lesser General Public License as published by the Free
+#  Software Foundation; either version 2.1 of the License, or (at your option)
+#  any later version.
+#
+# Entries in this file show the compile time defaults. Local configuration
+# should be created by either modifying this file (or a copy of it placed in
+# /etc/ if the original file is shipped in /usr/), or by creating "drop-ins" in
+# the /etc/systemd/journald.conf.d/ directory. The latter is generally
+# recommended. Defaults can be restored by simply deleting the main
+# configuration file and all drop-ins located in /etc/.
+#
+# Use 'systemd-analyze cat-config systemd/journald.conf' to display the full config.
+#
+# See journald.conf(5) for details.
+
+[Journal]
+#Storage=auto
+#Compress=yes
+#Seal=yes
+#SplitMode=uid
+#SyncIntervalSec=5m
+#RateLimitIntervalSec=30s
+#RateLimitBurst=10000
+#SystemMaxUse=
+#SystemKeepFree=
+#SystemMaxFileSize=
+#SystemMaxFiles=100
+#RuntimeMaxUse=
+#RuntimeKeepFree=
+#RuntimeMaxFileSize=
+#RuntimeMaxFiles=100
+#MaxRetentionSec=
+#MaxFileSec=1month
+#ForwardToSyslog=no
+#ForwardToKMsg=no
+#ForwardToConsole=no
+#ForwardToWall=yes
+#TTYPath=/dev/console
+#MaxLevelStore=debug
+#MaxLevelSyslog=debug
+#MaxLevelKMsg=notice
+#MaxLevelConsole=info
+#MaxLevelWall=emerg
+#LineMax=48K
+#ReadKMsg=yes
+#Audit=yes
+
+# /etc/systemd/journald.conf.d/50-nova-os.conf
+# Dipasang oleh tools/lampiran/l2-log.sh sebagai /etc/systemd/journald.conf.d/50-nova-os.conf
+# Batas ukuran journal agar log tidak menghabiskan disk VM/instalasi.
+# Ubah angka sesuai kebutuhan produk dan VM_MIN_DISK_GIB; tulis alasannya di docs/architecture.md.
+[Journal]
+SystemMaxUse=200M
+SystemKeepFree=1G
+RuntimeMaxUse=50M
+MaxRetentionSec=2week
+
+# /usr/lib/systemd/journald.conf.d/syslog.conf
+# Undo upstream commit 46b131574fdd7d77 for now. For details see
+#  http://lists.freedesktop.org/archives/systemd-devel/2014-November/025550.html
+
+[Journal]
+ForwardToSyslog=yes
+[PASS] REQ-LOG-01 sintaks /etc/logrotate.d/nova-os valid (logrotate -d)
+
+RINGKASAN: PASS=1 FAIL=0 BLOCKED=0
+Bukti tersimpan: /home/kelompok3/nova-os-revisi/evidence/lampiran/L2/20261211-164719-log-pasang.txt

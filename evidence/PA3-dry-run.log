@@ -1,0 +1,70 @@
+=== Mengonfigurasi NOVA OS (mode: vm, dry-run: true, snapshot: pa3-clean) ===
+    sumber: /home/kelompok3/nova-os-revisi  build: nova-os-0.1.1-dev1
+[DRY-RUN] sudah sesuai, dilewati: /etc/os-release
+[DRY-RUN] sudah sesuai, dilewati: /etc/trpl-custom-os-release
+[DRY-RUN][vm] install -d -m 0755 /usr/share/nova-os /usr/share/backgrounds /usr/share/pixmaps /etc/nova-os
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/nova-os/banner.txt
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/nova-os/guide.html
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/nova-os/logo-kecil.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/nova-os/logo.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/nova-os/logo.svg
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/nova-os/nova-os-wallpaper.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/nova-os/welcome.html
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/backgrounds/nova-os-wallpaper.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/pixmaps/nova-os-mark.svg
+[DRY-RUN] sudah sesuai, dilewati: /etc/nova-os/project.env
+[DRY-RUN][vm] ln -sfn /usr/share/backgrounds/nova-os-wallpaper.png /usr/share/backgrounds/elementaryos-default
+[DRY-RUN][vm] install -d -m 0755 /var/lib/nova-os /var/log/nova-os
+[INFO] dry-run: bukti tidak disimpan
+[INFO] Group bersama: nova-os-tim; akun service: nova-os-svc; pengguna utama: kelompok3
+[INFO] group nova-os-tim sudah ada
+[INFO] akun nova-os-svc sudah ada
+[INFO] kelompok3 sudah anggota nova-os-tim
+[DRY-RUN] chown root:root /etc/nova-os
+[DRY-RUN] chmod 0755 /etc/nova-os
+[DRY-RUN] chown root:nova-os-tim /var/lib/nova-os
+[DRY-RUN] chmod 2770 /var/lib/nova-os
+[DRY-RUN] chown nova-os-svc:adm /var/log/nova-os
+[DRY-RUN] chmod 0750 /var/log/nova-os
+
+RINGKASAN: PASS=0 FAIL=0 BLOCKED=0
+[DRY-RUN][vm] update-locale LANG=en_US.UTF-8
+[DRY-RUN][vm] install -d -m 0755 /etc/lightdm/lightdm.conf.d
+[DRY-RUN] sudah sesuai, dilewati: /etc/lightdm/lightdm.conf.d/50-greeter.conf
+[DRY-RUN] sudah sesuai, dilewati: /etc/xdg/mimeapps.list
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/glib-2.0/schemas/zz_nova-os-wallpaper.gschema.override
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/glib-2.0/schemas/zz_nova-os-dock.gschema.override
+[DRY-RUN][vm] glib-compile-schemas /usr/share/glib-2.0/schemas/
+[DRY-RUN] sudah sesuai, dilewati: /etc/skel/.bashrc
+[DRY-RUN] sudah sesuai, dilewati: /etc/skel/.config/neofetch/config.conf
+[DRY-RUN][vm] install -d -m 0755 /usr/local/lib/nova-os
+[DRY-RUN] sudah sesuai, dilewati: /usr/local/lib/nova-os/nova-os-welcome
+[DRY-RUN] sudah sesuai, dilewati: /etc/xdg/autostart/nova-os-welcome.desktop
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/applications/nova-os-welcome.desktop
+[INFO] dry-run: bukti tidak disimpan
+[INFO] sudah sesuai: /etc/systemd/journald.conf.d/50-nova-os.conf
+[INFO] sudah sesuai: /etc/logrotate.d/nova-os
+
+RINGKASAN: PASS=0 FAIL=0 BLOCKED=0
+[DRY-RUN] sudah sesuai, dilewati: /usr/local/bin/nova-os-health
+[DRY-RUN] sudah sesuai, dilewati: /usr/local/bin/nova-os-feature-self-test
+[DRY-RUN] sudah sesuai, dilewati: /etc/systemd/system/nova-os-health.service
+[DRY-RUN][vm] systemctl daemon-reload
+[DRY-RUN][vm] systemctl enable --now nova-os-health.service
+[DRY-RUN][vm] ufw default deny incoming
+[DRY-RUN][vm] ufw default allow outgoing
+[DRY-RUN][vm] ufw --force enable
+[DRY-RUN][vm] install -d -m 0755 /usr/share/plymouth/themes/nova-os
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/nova-os.plymouth
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/nova-os.script
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/logo.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/logo_circle.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/wordmark.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/plymouth_background_future.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/password_dot.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/password_dot16.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/password_field.png
+[DRY-RUN] sudah sesuai, dilewati: /usr/share/plymouth/themes/nova-os/password_field16.png
+[SKIP] tema Plymouth nova-os sudah aktif
+=== Selesai ===
+exit_dry_run=0

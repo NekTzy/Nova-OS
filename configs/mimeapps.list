@@ -1,0 +1,12 @@
+[Default Applications]
+video/mp4=vlc.desktop;
+video/x-matroska=vlc.desktop;
+video/x-msvideo=vlc.desktop;
+video/webm=vlc.desktop;
+audio/mpeg=org.gnome.Lollypop.desktop;
+audio/flac=org.gnome.Lollypop.desktop;
+audio/ogg=org.gnome.Lollypop.desktop;
+audio/x-wav=org.gnome.Lollypop.desktop;
+image/jpeg=org.gnome.gThumb.desktop;
+image/png=org.gnome.gThumb.desktop;
+

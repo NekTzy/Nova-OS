@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Nova OS
+Description=Tema Boot splash resmi NOVA OS - KELOMPOK 3
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/nova-os
+ScriptFile=/usr/share/plymouth/themes/nova-os/nova-os.script

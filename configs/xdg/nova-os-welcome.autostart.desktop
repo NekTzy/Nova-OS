@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova OS Welcome
+Comment=Tampilkan halaman sambutan satu kali pada login pertama
+Exec=/usr/local/lib/nova-os/nova-os-welcome
+OnlyShowIn=Pantheon;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

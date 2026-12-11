@@ -1,0 +1,19 @@
+[PASS] sintaks bash l1-akun.sh
+[PASS] sintaks bash l1-firewall.sh
+[PASS] sintaks bash l1-jaringan.sh
+[PASS] sintaks bash l1-uji-izin.sh
+[PASS] sintaks bash l2-cadangan.sh
+[PASS] sintaks bash l2-disk-penuh.sh
+[PASS] sintaks bash l2-log.sh
+[PASS] sintaks bash l3-bukti-kernel.sh
+[PASS] sintaks bash l3-isolasi.sh
+[PASS] sintaks bash l4-latihan.sh
+[PASS] sintaks bash lab-lib.sh
+[INFO] shellcheck tidak terpasang; dilewati (sudo apt install shellcheck)
+[PASS] tidak ada placeholder template yang tertinggal setelah render
+[PASS] skrip tidak pernah menyalin direktori cadangan ke / secara utuh
+[PASS] dry-run l1-akun.sh
+[PASS] dry-run l1-firewall.sh
+[PASS] dry-run l2-log.sh --pasang
+[PASS] dry-run l3-isolasi.sh pasang
+RINGKASAN: PASS=17 FAIL=0

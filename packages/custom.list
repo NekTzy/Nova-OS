@@ -1,0 +1,21 @@
+# Alasan dan sumber lengkap: docs/component-register.md (bagian 3).
+# Desktop dan layar login Pantheon (PPA elementary-os/stable)
+elementary-desktop
+io.elementary.greeter
+# Aplikasi media bawaan dock (Ubuntu)
+vlc
+lollypop
+gthumb
+audacity
+handbrake
+ffmpeg
+gstreamer1.0-libav
+# Repo pihak ketiga repository.spotify.com (cek kebijakan kelas)
+spotify-client
+# Banner terminal; chafa kemungkinan backend gambar neofetch (konfirmasi atau hapus)
+neofetch
+chafa
+curl
+gpg
+# Firewall (dikonfigurasi oleh configure.sh dan tools/lampiran/l1-firewall.sh)
+ufw

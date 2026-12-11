@@ -1,0 +1,175 @@
+=== Mengonfigurasi NOVA OS (mode: vm, dry-run: false, snapshot: pa3-clean) ===
+    sumber: /home/kelompok3/nova-os-revisi  build: nova-os-0.1.1-dev1
+[BACKUP] /etc/os-release -> /var/backups/nova-os-pa3/20261211-164717/etc/os-release
+[APPLY] /etc/os-release
+[BACKUP] /etc/trpl-custom-os-release -> /var/backups/nova-os-pa3/20261211-164717/etc/trpl-custom-os-release
+[APPLY] /etc/trpl-custom-os-release
+[SKIP] sudah sesuai: /usr/share/nova-os/banner.txt
+[SKIP] sudah sesuai: /usr/share/nova-os/guide.html
+[SKIP] sudah sesuai: /usr/share/nova-os/logo-kecil.png
+[SKIP] sudah sesuai: /usr/share/nova-os/logo.png
+[SKIP] sudah sesuai: /usr/share/nova-os/logo.svg
+[SKIP] sudah sesuai: /usr/share/nova-os/nova-os-wallpaper.png
+[SKIP] sudah sesuai: /usr/share/nova-os/welcome.html
+[SKIP] sudah sesuai: /usr/share/backgrounds/nova-os-wallpaper.png
+[APPLY] /usr/share/pixmaps/nova-os-mark.svg
+[APPLY] /etc/nova-os/project.env
+# Bukti L1 — akun
+waktu=2026-12-11T16:47:17+07:00
+host=nova-os-dev
+build_id=nova-os-0.1.1-dev1
+kernel=7.0.0-44-generic
+user=kelompok3
+identitas_runtime=PRETTY_NAME="Nova OS 0.1.1" NAME="NOVA OS" VERSION_ID="0.1.1" VERSION="0.1.1" VERSION_CODENAME=noble ID=nova-os ID_LIKE="ubuntu debian" HOME_URL="https://nova-os.local/" SUPPORT_URL="https://nova-os.local/" BUG_REPORT_URL="https://nova-os.local/" PRIVACY_POLICY_URL="https://nova-os.local/" UBUNTU_CODENAME=noble LOGO=nova-os-mark 
+
+[INFO] Group bersama: nova-os-tim; akun service: nova-os-svc; pengguna utama: kelompok3
+[RUN] groupadd --system nova-os-tim
+[RUN] useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin --gid nova-os-tim --comment 'NOVA OS service account' nova-os-svc
+[RUN] usermod -aG nova-os-tim kelompok3
+[INFO] Keanggotaan group baru berlaku setelah kelompok3 logout/login (atau 'newgrp nova-os-tim').
+[RUN] chown root:root /etc/nova-os
+[RUN] chmod 0755 /etc/nova-os
+[RUN] chown root:nova-os-tim /var/lib/nova-os
+[RUN] chmod 2770 /var/lib/nova-os
+[RUN] chown nova-os-svc:adm /var/log/nova-os
+[RUN] chmod 0750 /var/log/nova-os
+[PASS] REQ-PERM-01 /etc/nova-os = root:root 0755
+[PASS] REQ-PERM-01 /var/lib/nova-os = root:nova-os-tim 2770
+[PASS] REQ-PERM-01 /var/log/nova-os = nova-os-svc:adm 0750
+
+$ namei -l /var/lib/nova-os
+f: /var/lib/nova-os
+drwxr-xr-x root root        /
+drwxr-xr-x root root        var
+drwxr-xr-x root root        lib
+drwxrws--- root nova-os-tim nova-os
+
+$ getent passwd nova-os-svc
+nova-os-svc:x:997:983:NOVA OS service account:/nonexistent:/usr/sbin/nologin
+
+$ id kelompok3
+uid=1000(kelompok3) gid=1000(kelompok3) groups=1000(kelompok3),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),127(vboxsf),983(nova-os-tim)
+
+RINGKASAN: PASS=3 FAIL=0 BLOCKED=0
+Bukti tersimpan: /home/kelompok3/nova-os-revisi/evidence/lampiran/L1/20261211-164717-akun.txt
+[BACKUP] /etc/lightdm/lightdm.conf.d/50-greeter.conf -> /var/backups/nova-os-pa3/20261211-164717/etc/lightdm/lightdm.conf.d/50-greeter.conf
+[APPLY] /etc/lightdm/lightdm.conf.d/50-greeter.conf
+[BACKUP] /etc/xdg/mimeapps.list -> /var/backups/nova-os-pa3/20261211-164717/etc/xdg/mimeapps.list
+[APPLY] /etc/xdg/mimeapps.list
+[BACKUP] /usr/share/glib-2.0/schemas/zz_nova-os-wallpaper.gschema.override -> /var/backups/nova-os-pa3/20261211-164717/usr/share/glib-2.0/schemas/zz_nova-os-wallpaper.gschema.override
+[APPLY] /usr/share/glib-2.0/schemas/zz_nova-os-wallpaper.gschema.override
+[SKIP] sudah sesuai: /usr/share/glib-2.0/schemas/zz_nova-os-dock.gschema.override
+[BACKUP] /etc/skel/.bashrc -> /var/backups/nova-os-pa3/20261211-164717/etc/skel/.bashrc
+[APPLY] /etc/skel/.bashrc
+[SKIP] sudah sesuai: /etc/skel/.config/neofetch/config.conf
+[APPLY] /usr/local/lib/nova-os/nova-os-welcome
+[APPLY] /etc/xdg/autostart/nova-os-welcome.desktop
+[BACKUP] /usr/share/applications/nova-os-welcome.desktop -> /var/backups/nova-os-pa3/20261211-164717/usr/share/applications/nova-os-welcome.desktop
+[APPLY] /usr/share/applications/nova-os-welcome.desktop
+# Bukti L2 — log-pasang
+waktu=2026-12-11T16:47:19+07:00
+host=nova-os-dev
+build_id=nova-os-0.1.1-dev1
+kernel=7.0.0-44-generic
+user=kelompok3
+identitas_runtime=PRETTY_NAME="Nova OS 0.1.1" NAME="NOVA OS" VERSION_ID="0.1.1" VERSION="0.1.1" VERSION_CODENAME=noble ID=nova-os ID_LIKE="ubuntu debian" HOME_URL="https://nova-os.local/" SUPPORT_URL="https://nova-os.local/" BUG_REPORT_URL="https://nova-os.local/" PRIVACY_POLICY_URL="https://nova-os.local/" UBUNTU_CODENAME=noble LOGO=nova-os-mark 
+
+[RUN] terpasang /etc/systemd/journald.conf.d/50-nova-os.conf (mode 0644)
+[RUN] terpasang /etc/logrotate.d/nova-os (mode 0644)
+[RUN] systemctl restart systemd-journald
+
+$ systemd-analyze cat-config systemd/journald.conf
+# /etc/systemd/journald.conf
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it under the
+#  terms of the GNU Lesser General Public License as published by the Free
+#  Software Foundation; either version 2.1 of the License, or (at your option)
+#  any later version.
+#
+# Entries in this file show the compile time defaults. Local configuration
+# should be created by either modifying this file (or a copy of it placed in
+# /etc/ if the original file is shipped in /usr/), or by creating "drop-ins" in
+# the /etc/systemd/journald.conf.d/ directory. The latter is generally
+# recommended. Defaults can be restored by simply deleting the main
+# configuration file and all drop-ins located in /etc/.
+#
+# Use 'systemd-analyze cat-config systemd/journald.conf' to display the full config.
+#
+# See journald.conf(5) for details.
+
+[Journal]
+#Storage=auto
+#Compress=yes
+#Seal=yes
+#SplitMode=uid
+#SyncIntervalSec=5m
+#RateLimitIntervalSec=30s
+#RateLimitBurst=10000
+#SystemMaxUse=
+#SystemKeepFree=
+#SystemMaxFileSize=
+#SystemMaxFiles=100
+#RuntimeMaxUse=
+#RuntimeKeepFree=
+#RuntimeMaxFileSize=
+#RuntimeMaxFiles=100
+#MaxRetentionSec=
+#MaxFileSec=1month
+#ForwardToSyslog=no
+#ForwardToKMsg=no
+#ForwardToConsole=no
+#ForwardToWall=yes
+#TTYPath=/dev/console
+#MaxLevelStore=debug
+#MaxLevelSyslog=debug
+#MaxLevelKMsg=notice
+#MaxLevelConsole=info
+#MaxLevelWall=emerg
+#LineMax=48K
+#ReadKMsg=yes
+#Audit=yes
+
+# /etc/systemd/journald.conf.d/50-nova-os.conf
+# Dipasang oleh tools/lampiran/l2-log.sh sebagai /etc/systemd/journald.conf.d/50-nova-os.conf
+# Batas ukuran journal agar log tidak menghabiskan disk VM/instalasi.
+# Ubah angka sesuai kebutuhan produk dan VM_MIN_DISK_GIB; tulis alasannya di docs/architecture.md.
+[Journal]
+SystemMaxUse=200M
+SystemKeepFree=1G
+RuntimeMaxUse=50M
+MaxRetentionSec=2week
+
+# /usr/lib/systemd/journald.conf.d/syslog.conf
+# Undo upstream commit 46b131574fdd7d77 for now. For details see
+#  http://lists.freedesktop.org/archives/systemd-devel/2014-November/025550.html
+
+[Journal]
+ForwardToSyslog=yes
+[PASS] REQ-LOG-01 sintaks /etc/logrotate.d/nova-os valid (logrotate -d)
+
+RINGKASAN: PASS=1 FAIL=0 BLOCKED=0
+Bukti tersimpan: /home/kelompok3/nova-os-revisi/evidence/lampiran/L2/20261211-164719-log-pasang.txt
+[APPLY] /usr/local/bin/nova-os-health
+[APPLY] /usr/local/bin/nova-os-feature-self-test
+[APPLY] /etc/systemd/system/nova-os-health.service
+Created symlink /etc/systemd/system/multi-user.target.wants/nova-os-health.service → /etc/systemd/system/nova-os-health.service.
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Firewall is active and enabled on system startup
+[SKIP] sudah sesuai: /usr/share/plymouth/themes/nova-os/nova-os.plymouth
+[BACKUP] /usr/share/plymouth/themes/nova-os/nova-os.script -> /var/backups/nova-os-pa3/20261211-164717/usr/share/plymouth/themes/nova-os/nova-os.script
+[APPLY] /usr/share/plymouth/themes/nova-os/nova-os.script
+[SKIP] sudah sesuai: /usr/share/plymouth/themes/nova-os/logo.png
+[SKIP] sudah sesuai: /usr/share/plymouth/themes/nova-os/logo_circle.png
+[APPLY] /usr/share/plymouth/themes/nova-os/wordmark.png
+[SKIP] sudah sesuai: /usr/share/plymouth/themes/nova-os/plymouth_background_future.png
+[SKIP] sudah sesuai: /usr/share/plymouth/themes/nova-os/password_dot.png
+[SKIP] sudah sesuai: /usr/share/plymouth/themes/nova-os/password_dot16.png
+[SKIP] sudah sesuai: /usr/share/plymouth/themes/nova-os/password_field.png
+[SKIP] sudah sesuai: /usr/share/plymouth/themes/nova-os/password_field16.png
+[SKIP] tema Plymouth nova-os sudah aktif
+=== Selesai ===
+exit_run1=0

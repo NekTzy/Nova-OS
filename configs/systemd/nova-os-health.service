@@ -1,0 +1,18 @@
+[Unit]
+Description=Nova OS System Health Check
+After=multi-user.target
+
+[Service]
+Type=oneshot
+# Akun dan group dibuat oleh tools/lampiran/l1-akun.sh (LAB_SVC_USER=nova-os-svc, group nova-os-tim).
+User=nova-os-svc
+Group=nova-os-tim
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/nova-os /var/log/nova-os
+ExecStart=/usr/local/bin/nova-os-health
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
